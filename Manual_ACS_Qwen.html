@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manual Completo de Formação de Agentes Comunitários de Saúde - Angola. 21 módulos para promover saúde materno-infantil e comunitária.">
+    <title>Manual ACS Angola | Formação Completa em Saúde Comunitária</title>
+    <style>
+        :root {
+            --primary: #FF6600;
+            --primary-dark: #E65100;
+            --secondary: #2C3E50;
+            --accent: #27AE60;
+            --light: #F8F9FA;
+            --dark: #1A252F;
+            --gray: #95A5A6;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--dark) 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 102, 0, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 102, 0, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--secondary);
+        }
+
+        .btn-large {
+            padding: 1.25rem 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Features */
+        .features {
+            background: var(--light);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--primary);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        /* Content Blocks */
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .block-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary);
+        }
+
+        .block-card h3 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .block-card .modules-count {
+            display: inline-block;
+            background: var(--light);
+            color: var(--secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .block-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .block-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .block-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Target Audience */
+        .audience {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .audience .section-title {
+            color: white;
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .audience-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .audience-card h3 {
+            font-size: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        /* Download Section */
+        .download {
+            background: var(--light);
+            text-align: center;
+        }
+
+        .download-box {
+            background: white;
+            max-width: 700px;
+            margin: 3rem auto;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .download-box h3 {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .features-list {
+            text-align: left;
+            margin: 2rem 0;
+            display: inline-block;
+        }
+
+        .features-list li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1.1rem;
+        }
+
+        .features-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Partners */
+        .partners {
+            background: white;
+            text-align: center;
+        }
+
+        .partners-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .partner-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+            padding: 1rem 2rem;
+            background: var(--light);
+            border-radius: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <span></span>
+                <span>Manual ACS Angola</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#conteudo">Conteúdo</a></li>
+                <li><a href="#publico">Público</a></li>
+                <li><a href="#download">Download</a></li>
+            </ul>
+            <button class="mobile-menu">☰</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content animate">
+            <span class="badge">📚 Projecto Materno-Infantil Mais e Melhor Saúde</span>
+            <h1>Manual Completo de Formação de Agentes Comunitários de Saúde</h1>
+            <p>21 módulos abrangentes para promover saúde materno-infantil, prevenir doenças e mobilizar comunidades em Angola</p>
+            <div class="cta-buttons">
+                <a href="#download" class="btn btn-primary btn-large">📥 Baixar Manual Completo</a>
+                <a href="#conteudo" class="btn btn-secondary btn-large">Ver Conteúdo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Por Que Este Manual é Essencial?</h2>
+            <p class="section-subtitle">Material completo e validado para fortalecer o trabalho dos Agentes Comunitários de Saúde em Angola</p>
+            
+            <div class="features-grid">
+                <div class="feature-card animate">
+                    <div class="feature-icon">📖</div>
+                    <h3>21 Módulos Completos</h3>
+                    <p>Conteúdo abrangente cobrindo desde fundamentos do trabalho do ACS até doenças prioritárias, WASH e mobilização comunitária.</p>
+                </div>
+                
+                <div class="feature-card animate">
+                    <div class="feature-icon">👶</div>
+                    <h3>Saúde Materno-Infantil</h3>
+                    <p>Foco especial em acompanhamento de grávidas, recém-nascidos, aleitamento materno, vacinação e desenvolvimento infantil.</p>
+                </div>
+                
+                <div class="feature-card animate">
+                    <div class="feature-icon">🏡</div>
+                    <h3>Trabalho de Campo</h3>
+                    <p>Orientações práticas para visitas domiciliares, territorialização, uso do caderno da comunidade e aconselhamento familiar.</p>
+                </div>
+                
+                <div class="feature-card animate">
+                    <div class="feature-icon">🚨</div>
+                    <h3>Sinais de Perigo</h3>
+                    <p>Identificação precoce de sinais de risco em grávidas, recém-nascidos e crianças, com protocolos de referenciação facilitada.</p>
+                </div>
+                
+                <div class="feature-card animate">
+                    <div class="feature-icon">💧</div>
+                    <h3>WASH e Prevenção</h3>
+                    <p>Higiene da água, saneamento, higiene pessoal e do lar para prevenção de doenças transmitidas por água e alimentos.</p>
+                </div>
+                
+                <div class="feature-card animate">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Mobilização Comunitária</h3>
+                    <p>Estratégias de diálogo comunitário, desenvolvimento local e criação de comités para mudanças sustentáveis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Blocks -->
+    <section class="content" id="conteudo">
+        <div class="container">
+            <h2 class="section-title">Estrutura do Manual</h2>
+            <p class="section-subtitle">Organizado em 3 blocos temáticos com 21 módulos completos para formação progressiva</p>
+            
+            <div class="blocks-grid">
+                <div class="block-card animate">
+                    <h3>Bloco 1: Fundamentos do Trabalho do ACS</h3>
+                    <span class="modules-count">7 Módulos</span>
+                    <p>Base metodológica do trabalho comunitário: identidade, comunicação, territorialização, visitas domiciliares e seguimento materno-infantil.</p>
+                    <ul>
+                        <li>Perfil, papel e ética do ACS</li>
+                        <li>Comunicação para mudança de comportamento</li>
+                        <li>Territorialização e microárea</li>
+                        <li>Visitas domiciliares e aconselhamento</li>
+                        <li>Caderno da Comunidade</li>
+                        <li>Acompanhamento para maternidade segura</li>
+                        <li>Acompanhamento infantil</li>
+                    </ul>
+                </div>
+                
+                <div class="block-card animate">
+                    <h3>Bloco 2: Saúde Materna e Infantil</h3>
+                    <span class="modules-count">7 Módulos</span>
+                    <p>Temas centrais da saúde materna, neonatal e infantil com foco em práticas essenciais de sobrevivência e prevenção.</p>
+                    <ul>
+                        <li>Aleitamento materno exclusivo</li>
+                        <li>Alimentação complementar</li>
+                        <li>Crescimento e desenvolvimento infantil</li>
+                        <li>Vacinação infantil</li>
+                        <li>Sinais de perigo e referenciação</li>
+                        <li>Malária</li>
+                        <li>Diarreia</li>
+                    </ul>
+                </div>
+                
+                <div class="block-card animate">
+                    <h3>Bloco 3: Doenças, WASH e Mobilização</h3>
+                    <span class="modules-count">7 Módulos</span>
+                    <p>Doenças prioritárias, água, saneamento, higiene e mobilização comunitária para prevenção e melhoria das condições de vida.</p>
+                    <ul>
+                        <li>Infecções Respiratórias Agudas</li>
+                        <li>Malnutrição e desnutrição</li>
+                        <li>Higiene da água</li>
+                        <li>Higiene do lar e meio ambiente</li>
+                        <li>Higiene pessoal</li>
+                        <li>Desenvolvimento comunitário</li>
+                        <li>Diálogo comunitário</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience -->
+    <section class="audience" id="publico">
+        <div class="container">
+            <h2 class="section-title">Para Quem é Este Manual?</h2>
+            <p class="section-subtitle">Material desenvolvido para diferentes actores do sistema de saúde comunitária em Angola</p>
+            
+            <div class="audience-grid">
+                <div class="audience-card animate">
+                    <div style="font-size: 3rem;">👨‍⚕️</div>
+                    <h3>Agentes Comunitários de Saúde</h3>
+                    <p>ACS em formação ou em exercício que buscam fortalecer suas competências em acompanhamento materno-infantil, prevenção de doenças e mobilização comunitária.</p>
+                </div>
+                
+                <div class="audience-card animate">
+                    <div style="font-size: 3rem;">👨‍🏫</div>
+                    <h3>Formadores e Supervisores</h3>
+                    <p>Profissionais responsáveis pela formação, capacitação e supervisão de ACS nas unidades sanitárias e organizações parceiras.</p>
+                </div>
+                
+                <div class="audience-card animate">
+                    <div style="font-size: 3rem;">🏛️</div>
+                    <h3>Gestores de Saúde</h3>
+                    <p>Coordenadores, directores e técnicos do Ministério da Saúde e organizações que trabalham com saúde comunitária.</p>
+                </div>
+                
+                <div class="audience-card animate">
+                    <div style="font-size: 3rem;">🤲</div>
+                    <h3>Organizações Parceiras</h3>
+                    <p>ONGs, associações comunitárias e instituições que desenvolvem programas de saúde materno-infantil em Angola.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="download" id="download">
+        <div class="container">
+            <h2 class="section-title">Acesse o Manual Completo</h2>
+            <p class="section-subtitle">Material gratuito para download e uso em formação, supervisão e trabalho de campo</p>
+            
+            <div class="download-box animate">
+                <h3>Manual ACS - Versão Completa</h3>
+                <p style="font-size: 1.1rem; color: var(--gray); margin-bottom: 2rem;">
+                    Projecto Materno-Infantil Mais e Melhor Saúde<br>
+                    World Vision Angola • GPSL / DMS • Azule Energy
+                </p>
+                
+                <ul class="features-list">
+                    <li>📄 3 Blocos temáticos com 21 módulos completos</li>
+                    <li>📱 Formato HTML offline - funciona sem internet</li>
+                    <li>🖨️ Pronto para impressão ou leitura digital</li>
+                    <li>📚 Conteúdo validado e actualizado (2026)</li>
+                    <li>🎯 Foco prático para trabalho de campo</li>
+                    <li>✅ Actividades, estudos de caso e exercícios</li>
+                </ul>
+                
+                <div class="cta-buttons" style="margin-top: 2rem;">
+                    <a href="Manual_ACS_Mais_e_Melhor_Saude_Consolidado_visual_v2.html" 
+                       class="btn btn-primary btn-large" 
+                       download 
+                       onclick="trackDownload()">
+                        📥 Download Gratuito Agora
+                    </a>
+                </div>
+                
+                <p style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--gray);">
+                    🔒 Download seguro • Uso autorizado para formação e supervisão
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners -->
+    <section class="partners">
+        <div class="container">
+            <h2 class="section-title">Parceiros do Projecto</h2>
+            <p class="section-subtitle">Iniciativa desenvolvida em parceria com instituições comprometidas com a saúde comunitária em Angola</p>
+            
+            <div class="partners-grid">
+                <div class="partner-logo">World Vision Angola</div>
+                <div class="partner-logo">GPSL / DMS</div>
+                <div class="partner-logo">Azule Energy</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Manual de Formação de Agentes Comunitários de Saúde - Angola</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                Projecto Materno-Infantil Mais e Melhor Saúde<br>
+                World Vision Angola • GPSL / DMS • Azule Energy
+            </p>
+            <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.7;">
+                Material desenvolvido para formação, supervisão e apoio ao trabalho prático dos ACS
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.background = 'var(--primary)';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.padding = '1rem';
+                navLinks.style.boxShadow = 'var(--shadow)';
+            }
+        });
+
+        // Track download (optional - for analytics)
+        function trackDownload() {
+            // You can add Google Analytics or other tracking here
+            console.log('Manual download initiated');
+            // Example: gtag('event', 'download', { 'event_category': 'manual', 'event_label': 'ACS Manual' });
+        }
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
